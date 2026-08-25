@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1>📝 To-Do List</h1>
+
+  <div class="members-section">
+    <div class="members-label">Group members</div>
+    <div class="members-row" id="memberChips"></div>
+    <div class="add-member-row">
+      <input type="text" id="memberInput" placeholder="Add member name..."
+        onkeydown="if(event.key==='Enter') addMember()" maxlength="24" />
+      <button onclick="addMember()">+ Add member</button>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="input-section">
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add a new task..."
+        onkeydown="if(event.key==='Enter') addTask()" />
+      <button onclick="addTask()">+ Add</button>
+    </div>
+    <div class="assign-row">
+      <label for="assignSelect">Assign to:</label>
+      <select id="assignSelect">
+        <option value="">— Unassigned —</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="active" id="btn-all" onclick="setFilter('all')">All</button>
+    <button id="btn-active" onclick="setFilter('active')">Active</button>
+    <button id="btn-done" onclick="setFilter('done')">Done</button>
+    <span class="counter" id="counter"></span>
+  </div>
+
+  <div class="member-filter" id="memberFilter"></div>
+
+  <div id="taskList"></div>
+  <div class="empty" id="emptyState">No tasks here yet.</div>
+
+  <div class="clear-row" id="clearRow">
+    <button onclick="clearDone()">Clear completed</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
